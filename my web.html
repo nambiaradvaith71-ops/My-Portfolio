@@ -1,0 +1,893 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advaith Nambiar | Personal Edition</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #101010;
+  --dark: #191919;
+  --gold: #b69a69;
+  --cream: #eee9df;
+  --muted: #aaa69d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: #222;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* NAVIGATION */
+
+nav {
+  height: 85px;
+  padding: 0 7%;
+  background: #101010;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #b69a6944;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 29px;
+  letter-spacing: 4px;
+}
+
+.logo span { color: var(--gold); }
+
+.links {
+  display: flex;
+  gap: 30px;
+}
+
+.links a {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.links a:hover { color: var(--gold); }
+
+/* HERO */
+
+.hero {
+  min-height: 760px;
+  height: calc(100vh - 85px);
+  max-height: 1000px;
+  background:
+    radial-gradient(ellipse at 75% 40%, #292929, transparent 55%),
+    linear-gradient(110deg, #101010, #191919);
+  color: white;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  padding: 45px 6% 65px 7%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "AN";
+  position: absolute;
+  right: 2%;
+  bottom: -160px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 570px;
+  color: #ffffff06;
+  pointer-events: none;
+}
+
+.hero-content {
+  z-index: 2;
+  animation: enter 1.3s ease;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  margin-bottom: 35px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(55px, 7vw, 100px);
+  font-weight: 400;
+  line-height: .91;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--gold);
+  margin-top: 8px;
+}
+
+.hero-description {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.5;
+  color: #c7c3bc;
+  max-width: 470px;
+  margin-top: 30px;
+}
+
+.gold-line {
+  width: 65px;
+  height: 1px;
+  background: var(--gold);
+  margin: 30px 0;
+}
+
+.explore {
+  color: white;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 4px;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 9px;
+}
+
+/* FORMAL PORTRAIT */
+
+.portrait {
+  height: min(680px, 78vh);
+  min-height: 400px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+.portrait::before {
+  content: "";
+  position: absolute;
+  width: 80%;
+  height: 85%;
+  border: 1px solid #b69a6977;
+  right: 0;
+  top: 8%;
+}
+
+.portrait img {
+  position: relative;
+  height: 100%;
+  width: 90%;
+  object-fit: cover;
+  object-position: center 25%;
+  filter: grayscale(100%);
+  z-index: 1;
+  mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
+}
+
+/* QUICK DETAILS */
+
+.details {
+  background: #101010;
+  color: white;
+  border-top: 1px solid #b69a6966;
+  padding: 30px 7%;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+}
+
+.detail {
+  padding: 10px 25px;
+  border-right: 1px solid #b69a6966;
+}
+
+.detail:last-child { border: none; }
+
+.detail h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.detail p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* GENERAL SECTIONS */
+
+section { padding: 110px 10%; }
+
+.number {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px,5vw,65px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.intro {
+  max-width: 730px;
+  font-size: 14px;
+  line-height: 2;
+  color: #77746d;
+  margin-top: 25px;
+}
+
+/* ABOUT */
+
+.about {
+  background: var(--cream);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.about-photo {
+  position: relative;
+  height: 440px;
+  background: #161616;
+  padding: 12px;
+}
+
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: grayscale(100%);
+}
+
+.about-photo::after {
+  content: "THE PERSONAL SIDE";
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  color: white;
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+.about-quote {
+  padding: 35px;
+  border-left: 1px solid var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 29px;
+  color: #60646a;
+  line-height: 1.4;
+  font-style: italic;
+  margin-top: 40px;
+}
+
+/* DARK CONTENT */
+
+.dark {
+  background: #151515;
+  color: white;
+}
+
+.dark .intro { color: #aaa69d; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 1px;
+  background: #b69a6944;
+  border: 1px solid #b69a6944;
+  margin-top: 50px;
+}
+
+.card {
+  background: #151515;
+  padding: 40px;
+  min-height: 205px;
+  transition: .4s;
+}
+
+.card:hover { background: #242424; }
+
+.card small {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 10px;
+}
+
+.card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 400;
+  margin: 20px 0 12px;
+}
+
+.card p {
+  color: #aaa69d;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* JOURNEY */
+
+.journey { background: #e5dfd3; }
+
+.timeline { margin-top: 45px; }
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 25px;
+  padding: 30px 0;
+  border-top: 1px solid #c8bfae;
+}
+
+.timeline-item:last-child {
+  border-bottom: 1px solid #c8bfae;
+}
+
+.timeline-item .index {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 29px;
+}
+
+.timeline-item h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.timeline-item p {
+  margin-top: 10px;
+  color: #77746d;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* INTERESTS */
+
+.interests { background: var(--cream); }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.tags span {
+  border: 1px solid #c8bfae;
+  padding: 14px 22px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+.tags span:hover {
+  background: #151515;
+  color: white;
+}
+
+/* FINAL STATEMENT */
+
+.vision {
+  background: #101010;
+  color: white;
+  text-align: center;
+  padding: 130px 10%;
+}
+
+.vision h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(40px,6vw,75px);
+  max-width: 850px;
+  margin: auto;
+  line-height: 1.2;
+}
+
+.vision h2 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.vision p {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-top: 40px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  background: #080808;
+  color: white;
+  padding: 60px 20px;
+}
+
+.signature {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  letter-spacing: 5px;
+}
+
+footer p {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #999;
+  margin-top: 15px;
+}
+
+/* ANIMATIONS */
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: 1s;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+  nav {
+    padding: 0 5%;
+    height: 75px;
+  }
+
+  .logo { font-size: 22px; }
+
+  .links { gap: 10px; }
+
+  .links a {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    padding: 100px 8% 35px;
+  }
+
+  .hero h1 { font-size: 65px; }
+
+  .portrait {
+    height: 480px;
+    margin-top: 35px;
+  }
+
+  .details {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .detail {
+    border: none;
+    padding: 10px;
+  }
+
+  section { padding: 80px 8%; }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-photo { height: 420px; }
+
+  .cards { grid-template-columns: 1fr; }
+
+  .timeline-item {
+    grid-template-columns: 45px 1fr;
+    gap: 12px;
+  }
+
+  .vision { padding: 90px 8%; }
+}
+
+@media(max-width:380px) {
+  .hero h1 { font-size: 55px; }
+  .links { gap: 7px; }
+  .links a { font-size: 7px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <div class="logo">AN<span>.</span></div>
+
+  <div class="links">
+    <a href="#about">ABOUT</a>
+    <a href="#journey">JOURNEY</a>
+    <a href="#projects">PROJECTS</a>
+    <a href="#interests">INTERESTS</a>
+  </div>
+</nav>
+
+<!-- HOMEPAGE / FORMAL PHOTO -->
+
+<header class="hero">
+
+  <div class="hero-content">
+    <div class="eyebrow">A PERSONAL EDITION</div>
+
+    <h1>
+      HEY ALL,<br>
+      THIS IS
+      <span>ADVAITH<br>NAMBIAR.</span>
+    </h1>
+
+    <p class="hero-description">
+      Curiosity in thought. Ambition in purpose.
+      A journey of learning, leadership and innovation.
+    </p>
+
+    <div class="gold-line"></div>
+
+    <a href="#about" class="explore">EXPLORE MORE →</a>
+  </div>
+
+  <div class="portrait">
+    <img src="advaith-formal-portrait.jpg"
+         alt="Advaith Nambiar - Formal Portrait">
+  </div>
+
+</header>
+
+<!-- QUICK DETAILS -->
+
+<div class="details">
+
+  <div class="detail">
+    <h4>ACADEMICS</h4>
+    <p>Class 10 Student</p>
+  </div>
+
+  <div class="detail">
+    <h4>ASPIRATIONS</h4>
+    <p>IIT Delhi & Beyond</p>
+  </div>
+
+  <div class="detail">
+    <h4>INTERESTS</h4>
+    <p>Technology, Football, AI</p>
+  </div>
+
+  <div class="detail">
+    <h4>LOCATION</h4>
+    <p>New Delhi, India</p>
+  </div>
+
+</div>
+
+<!-- ABOUT / CASUAL PHOTO -->
+
+<section class="about reveal" id="about">
+
+  <div class="number">01 — ABOUT ME</div>
+
+  <div class="about-grid">
+
+    <div>
+      <h2 class="heading">
+        More than a name.<br>
+        A work in progress.
+      </h2>
+
+      <p class="intro">
+        I am Advaith Nambiar, a Class 10 student from
+        New Delhi. I enjoy exploring different fields,
+        challenging myself and learning beyond textbooks.
+
+        My interests range from technology and engineering
+        to leadership, environmental action, sports and design.
+
+        I believe in staying curious, thinking independently
+        and continuously developing new skills.
+      </p>
+
+      <div class="about-quote">
+        "The pursuit of knowledge should never be limited
+        by the boundaries of a classroom."
+      </div>
+    </div>
+
+    <div class="about-photo">
+      <img src="advaith-informal-potrait.jpeg" alt="Advaith Nambiar - advaith-informal-potrait">
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section class="dark reveal" id="journey">
+
+  <div class="number">02 — EDUCATION & AMBITION</div>
+
+  <h2 class="heading">The pursuit of excellence.</h2>
+
+  <p class="intro">
+    An academic journey driven by curiosity,
+    ambition and the desire to understand the world.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <small>01 / ACADEMICS</small>
+      <h3>Class X</h3>
+      <p>
+        Exploring CBSE academics, mathematics, science,
+        social science, artificial intelligence and German.
+      </p>
+    </div>
+
+    <div class="card">
+      <small>02 / ASPIRATION</small>
+      <h3>IIT Delhi</h3>
+      <p>
+        Interested in engineering, technology,
+        scientific thinking and higher education.
+      </p>
+    </div>
+
+    <div class="card">
+      <small>03 / TECHNOLOGY</small>
+      <h3>Artificial Intelligence</h3>
+      <p>
+        Exploring AI, programming, emerging technologies
+        and their practical applications.
+      </p>
+    </div>
+
+    <div class="card">
+      <small>04 / LEARNING</small>
+      <h3>Beyond Textbooks</h3>
+      <p>
+        Interested in physics, German, creative design
+        and independent learning.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+
+<section class="journey reveal">
+
+  <div class="number">03 — LEADERSHIP</div>
+
+  <h2 class="heading">
+    Responsibility. Initiative. Impact.
+  </h2>
+
+  <p class="intro">
+    Leadership is not simply about a position.
+    It is about setting an example and contributing
+    to something larger than oneself.
+  </p>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="index">01</div>
+      <div>
+        <h3>Student Leadership</h3>
+        <p>
+          Prepared for the Head Boy position,
+          focusing on school discipline, student participation
+          and positive change.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="index">02</div>
+      <div>
+        <h3>Humanitarian Initiatives</h3>
+        <p>
+          Interested in contributing to society
+          and creating meaningful change within
+          and beyond school.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="index">03</div>
+      <div>
+        <h3>Collaboration</h3>
+        <p>
+          Participating in school projects,
+          group initiatives and collaborative challenges.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="dark reveal" id="projects">
+
+  <div class="number">04 — PROJECTS & INNOVATION</div>
+
+  <h2 class="heading">Ideas into action.</h2>
+
+  <p class="intro">
+    An interest in combining technology,
+    creativity and practical problem-solving.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <small>01 / ENVIRONMENT</small>
+      <h3>GenCAN</h3>
+      <p>
+        Gen4ClimateAction initiative, exploring
+        sustainability, school energy consumption
+        and climate awareness.
+      </p>
+    </div>
+
+    <div class="card">
+      <small>02 / ENGINEERING</small>
+      <h3>AI + RC Aircraft</h3>
+      <p>
+        Interested in building an RC aircraft
+        and exploring artificial intelligence
+        in innovative projects.
+      </p>
+    </div>
+
+    <div class="card">
+      <small>03 / PROGRAMMING</small>
+      <h3>Python</h3>
+      <p>
+        Learning coding fundamentals,
+        logical thinking, conditional statements
+        and computational problem-solving.
+      </p>
+    </div>
+
+    <div class="card">
+      <small>04 / DIGITAL DESIGN</small>
+      <h3>Blender & 3D</h3>
+      <p>
+        Exploring 3D modelling, game environments
+        and digital creativity.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- INTERESTS -->
+
+<section class="interests reveal" id="interests">
+
+  <div class="number">05 — PERSONAL INTERESTS</div>
+
+  <h2 class="heading">A world of different passions.</h2>
+
+  <p class="intro">
+    Different interests, different perspectives
+    and endless opportunities to explore.
+  </p>
+
+  <div class="tags">
+    <span>FOOTBALL</span>
+    <span>FC BARCELONA</span>
+    <span>REAL MADRID</span>
+    <span>CRICKET</span>
+    <span>FC MOBILE</span>
+    <span>MINECRAFT</span>
+    <span>BLENDER</span>
+    <span>ARTIFICIAL INTELLIGENCE</span>
+    <span>PYTHON</span>
+    <span>PHYSICS</span>
+    <span>GERMAN</span>
+    <span>ENGINEERING</span>
+    <span>3D DESIGN</span>
+    <span>INNOVATION</span>
+  </div>
+
+</section>
+
+<!-- VISION -->
+
+<section class="vision reveal">
+
+  <div class="number">06 — LOOKING AHEAD</div>
+
+  <h2>
+    Not defined by where I am,
+    but by <span>what I choose to become.</span>
+  </h2>
+
+  <p>LEARN · BUILD · LEAD · EVOLVE</p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="signature">ADVAITH NAMBIAR</div>
+
+  <div class="gold-line" style="margin:25px auto"></div>
+
+  <p>A PERSONAL EDITION · NEW DELHI, INDIA</p>
+
+  <p>© 2026 · ALL RIGHTS RESERVED</p>
+
+</footer>
+
+<!-- SCROLL ANIMATIONS -->
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(section => {
+  observer.observe(section);
+});
+</script>
+
+</body>
+</html>
